@@ -1,0 +1,17 @@
+[package]
+name = "specterdocs"
+description = "SpecterDocs: explorador de archivos para Windows, ligero y rápido, escrito en Rust"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ferrite-ui = { path = "../ui", default-features = false }
+ferrite-platform = { path = "../platform" }
+crossbeam-channel = "0.5.17"
+eframe = { version = "0.38.1", default-features = false }
+
+[features]
+default = ["glow"]
+glow = ["ferrite-ui/glow"]
+wgpu = ["ferrite-ui/wgpu"]

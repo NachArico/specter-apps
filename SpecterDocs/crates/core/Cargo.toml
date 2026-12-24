@@ -1,0 +1,12 @@
+[package]
+name = "ferrite-core"
+description = "Modelo de datos, listado asíncrono y ordenación de SpecterDocs (sin UI, sin unsafe)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono = { version = "0.4.46", default-features = false, features = ["clock", "std"] }
+crossbeam-channel = "0.5.17"
+rayon = "1.12.0"
+serde = { version = "1.0.230", features = ["derive"] }

@@ -1,0 +1,24 @@
+[package]
+name = "ferrite-ui"
+description = "Interfaz egui de SpecterDocs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ferrite-core = { path = "../core" }
+ferrite-platform = { path = "../platform" }
+crossbeam-channel = "0.5.17"
+# glow (OpenGL) en lugar de wgpu: arranca más rápido, binario más pequeño, menos RAM.
+eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "clipboard", "default_fonts"] }
+egui_extras = { version = "0.38.1", default-features = false }
+notify = { version = "9.0.1", default-features = false }
+raw-window-handle = "0.6.2"
+serde = { version = "1.0.230", features = ["derive"] }
+toml = "1.2.3"
+
+[features]
+# glow (OpenGL): arranque rápido y binario pequeño. wgpu (DirectX 12): alternativa.
+default = ["glow"]
+glow = ["eframe/glow"]
+wgpu = ["eframe/wgpu"]
